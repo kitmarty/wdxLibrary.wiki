@@ -1,4 +1,4 @@
-wdxLibrary wiki describes functions of the library and contains some examples of their use.
+**wdxLibrary wiki** describes functions of the library and contains some examples of their use.
 
 There are two ways of library use:
 - sequential output (described in wiki)
