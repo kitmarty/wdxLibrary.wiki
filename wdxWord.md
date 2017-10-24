@@ -1,7 +1,5 @@
 **wdxWord** - output object (Javascript object). Several output objects can be created in one report.
 
-
-
 ### *Constructor:*
 
 ```js
@@ -9,9 +7,25 @@ var oOutput  = new wdxWord();
 ```
 ### *Methods:*
 
-* [createStyle](#createstyle)
+* [createStyle](#createstylewdxsimplestyle)
 * [createNum](#createnum)
-* [setSettings](#setsettings)
+* [setSettings](#setsettingswdxsimplestyle)
+* [writeReport](#writereportfilename)
+* [outSection](#outsectionwdxsimplestyle)
+* [outLine](#outlinewdxsimplestyle)
+* [outText](#outtexttextwdxsimplestyle)
+* [outTable](#outtablewdxsimplestyle)
+* [outRow](#outrowwdxsimplestyle)
+* [outCell](#outcellwdxsimplestyle)
+* [outHyperlink](#outhyperlinktextinternallinkexternallinkwdxsimplestyle)
+* [outFootnote](#outfootnotewdxsimplestylewdxsimplestylepwdxsimplestyler)
+* [outEndnote](#outendnotewdxsimplestylewdxsimplestylepwdxsimplestyler)
+* [outGraphic](#outgraphicpicDataextensionparam1param2)
+* [outEmbeddedFile](#outembeddedfileobjdataextension)
+* [outField](#outfieldfieldwdxsimplestyle)
+* [outHeader](#outheadertype)
+* [outFooter](#outfootertype)
+* [outBreak](#outbreakwdxsimplestylebrwdxsimplestyler)
 
 ---
 #### createStyle([wdxSimpleStyle](wdxSimpleStyle))
@@ -59,7 +73,7 @@ Returns:
 Creates new section in the current document.
 
 Parameters:
-* [wdxSimpleStyle](wdxSimpleStyle) - properties of the section
+* [wdxSimpleStyle](wdxSimpleStyle) - properties of the section.
 
 Returns:
 * [wdxWordSection](wdxWordSection)
@@ -70,7 +84,7 @@ Returns:
 Creates new paragraph in the current section.
 
 Parameters:
-* [wdxSimpleStyle](wdxSimpleStyle) - properties of the paragraph
+* [wdxSimpleStyle](wdxSimpleStyle) - properties of the paragraph.
 
 Returns:
 * [wdxWordParagraph](wdxWordParagraph)
@@ -82,7 +96,7 @@ Creates new run in the current paragraph (outputs text).
 
 Parameters:
 * text - text for output.
-* [wdxSimpleStyle](wdxSimpleStyle) - properties of the run
+* [wdxSimpleStyle](wdxSimpleStyle) - properties of the run.
 
 Returns:
 * [wdxWordRun](wdxWordRun)
@@ -93,7 +107,7 @@ Returns:
 Creates new table in the current section. This function starts output of the table. outTable() must end with [endTable](#endtable).
 
 Parameters:
-* [wdxSimpleStyle](wdxSimpleStyle) - properties of the table
+* [wdxSimpleStyle](wdxSimpleStyle) - properties of the table.
 
 Returns:
 * [wdxWordTable](wdxWordTable)
@@ -104,7 +118,7 @@ Returns:
 Creates new row in the current table.
 
 Parameters:
-* [wdxSimpleStyle](wdxSimpleStyle) - properties of the row
+* [wdxSimpleStyle](wdxSimpleStyle) - properties of the row.
 
 Returns:
 * [wdxWordRow](wdxWordRow)
@@ -115,7 +129,7 @@ Returns:
 Creates new cell in the current row. After adding cell you can create paragraphs (outLine) inside it.
 
 Parameters:
-* [wdxSimpleStyle](wdxSimpleStyle) - properties of the row
+* [wdxSimpleStyle](wdxSimpleStyle) - properties of the row.
 
 Returns:
 * [wdxWordCell](wdxWordCell)
@@ -134,9 +148,9 @@ Returns:
 Creates new hyperlink in the current paragraph. Hyperlink can be *internal* and points to bookmark and it also can be *external* and points to web address.
 
 Parameters:
-* text - text of the hyperlink
-* internalLink - name(String) of bookmark hyperlink points to. If hyperlink is external then `internalLink` is `null`
-* externalLink - web address(String). If hyperlink is internal then `externalLink` is `null`
+* text - text of the hyperlink.
+* internalLink - name(String) of bookmark hyperlink points to. If hyperlink is external then `internalLink` is `null`.
+* externalLink - web address(String). If hyperlink is internal then `externalLink` is `null`.
 * [wdxSimpleStyle](wdxSimpleStyle) - properties of the hyperlink. Default style of hyperlink is blue underlined text. By using wdxSimpleStyle it can be changed.
 
 Returns:
@@ -148,8 +162,8 @@ Returns:
 Creates new bookmark start in the current section. If it's called inside the paragraph the link will point to place after this paragraph.
 
 Parameters:
-* name - name of bookmark. Can be `=null`. Then bookmark name will be equal `bookmark[id]`, where `[id]` is counter
-* hidden - `true`, if the bookmark is hidden
+* name - name of bookmark. Can be `=null`. Then bookmark name will be equal `bookmark[id]`, where `[id]` is counter.
+* hidden - `true`, if the bookmark is hidden.
 
 Returns:
 * [wdxWordStartBookmark](wdxWordStartBookmark)
@@ -169,9 +183,9 @@ Adds footnote reference to the current paragraph and start new footnote of the p
 **Cursor goes to the footnote.**
 
 Parameters:
-* wdxSimpleStyle - style of reference. Default style of reference is superscript text
-* wdxSimpleStyleP - style of the first footnote paragraph (bottom of the page)
-* wdxSimpleStyleR - style of the first run inside the first paragraph that contains footnote reference from the text
+* wdxSimpleStyle - style of reference. Default style of reference is superscript text.
+* wdxSimpleStyleP - style of the first footnote paragraph (bottom of the page).
+* wdxSimpleStyleR - style of the first run inside the first paragraph that contains footnote reference from the text.
 
 Returns:
 * [wdxWordFootnote](wdxWordFootnote)
@@ -191,9 +205,9 @@ Adds endnote reference to the current paragraph and start new endnote. outEndnot
 **Cursor goes to the endnote.**
 
 Parameters:
-* [wdxSimpleStyle](wdxSimpleStyle) - style of the reference. Default style of the reference is superscript text
-* [wdxSimpleStyleP](wdxSimpleStyle) - style of the first endnote paragraph (bottom of the page)
-* [wdxSimpleStyleR](wdxSimpleStyle) - style of the first run inside the first paragraph that contains endnote reference from the text
+* [wdxSimpleStyle](wdxSimpleStyle) - style of the reference. Default style of the reference is superscript text.
+* [wdxSimpleStyleP](wdxSimpleStyle) - style of the first endnote paragraph (bottom of the page).
+* [wdxSimpleStyleR](wdxSimpleStyle) - style of the first run inside the first paragraph that contains endnote reference from the text.
 
 Returns:
 * [wdxWordEndnote](wdxWordEndnote)
@@ -212,12 +226,12 @@ Returns:
 Outputs graphic to the file.
 
 Parameters:
-* picData - ModelGraphic(Aris class). Model.Graphic()
-* picData - java.io.File
-* picData - byte array
-* extension - extension of the graphic file. wdxConstants can be used
-* param1 - width of the picture. If param2 is `null` then param1 means picture size in percents
-* param2 - height of the picture
+* picData - ModelGraphic(Aris class). Model.Graphic().
+* picData - java.io.File.
+* picData - byte array.
+* extension - extension of the graphic file. wdxConstants can be used.
+* param1 - width of the picture. If param2 is `null` then param1 means picture size in percents.
+* param2 - height of the picture.
 
 Returns:
 * [wdxWordPicture](wdxWordPicture)
@@ -228,28 +242,28 @@ Returns:
 Outputs embedded file.
 
 Parameters:
-* objData - byte array
-* extension - extension of the embedded file
+* objData - byte array.
+* extension - extension of the embedded file.
 
 Returns:
 * [wdxWordEmbeddedObject](wdxWordEmbeddedObject)
 
 ---
-#### outField(field,[wdxSimpleStyle](wdxSimpleStyle))
+#### outField(field,[[wdxSimpleStyle](wdxSimpleStyle)])
 
 Outputs field of the document. For example (page number, toc, etc).
 
 Parameters:
-* field - field string (ECMA standard)
-* [wdxSimpleStyle](wdxSimpleStyle) - style of the field
+* field - field string (ECMA standard).
+* [wdxSimpleStyle](wdxSimpleStyle) - style of the field.
 
 Returns:
 * [wdxWordFieldSimple](wdxWordFieldSimple)
 
 ---
-#### outHeader(type)
+#### outHeader([type])
 
-Creates new header of the section. outHeader() must end with endHeader(). **Cursor goes to the header**.
+Creates new header of the section. outHeader() must end with endHeader(). **Cursor goes to the header.**
 
 Parameters:
 * type - type of header. See [wdxConstants](wdxConstants).
@@ -266,9 +280,9 @@ Returns:
 * void
 
 ---
-#### outFooter(type)
+#### outFooter([type])
 
-Creates new footer of the section. outFooter() must end with endFooter(). **Cursor goes to the footer**.
+Creates new footer of the section. outFooter() must end with endFooter(). **Cursor goes to the footer.**
 
 Parameters:
 * type - type of the footer. See [wdxConstants](wdxConstants).
@@ -279,13 +293,13 @@ Returns:
 ---
 #### endFooter()
 
-Ends footer. **Cursor goes to the place in text where outFooter() has been called.**.
+Ends footer. **Cursor goes to the place in text where outFooter() has been called.**
 
 Returns:
 * void
 
 ---
-#### outBreak(wdxSimpleStyleBr,wdxSimpleStyleR)
+#### outBreak([[wdxSimpleStyleBr](wdxSimpleStyle),[wdxSimpleStyleR](wdxSimpleStyle)])
 
 Outputs new break.
 
