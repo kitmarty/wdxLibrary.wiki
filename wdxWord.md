@@ -14,7 +14,7 @@ var oOutput  = new wdxWord();
 * [setSettings](#setsettings)
 
 ---
-#### createStyle ([wdxSimpleStyle](wdxSimpleStyle))
+#### createStyle([wdxSimpleStyle](wdxSimpleStyle))
 
 Creates 'native' style of the document.
 Minimal wdxSimpleStyle in this case contains style type, style name and base type:
@@ -28,7 +28,7 @@ Returns:
 * [wdxWordStyle](wdxSimpleStyle)
 
 ---
-#### createNum ()
+#### createNum()
 
 Creates numbering item in the document.
 
@@ -36,14 +36,14 @@ Returns:
 * [wdxWordNum](wdxWordNum)
 
 ---
-#### setSettings ([[wdxSimpleStyle](wdxSimpleStyle)])
+#### setSettings([[wdxSimpleStyle](wdxSimpleStyle)])
 
 Sets properties of the document.
 
 see [wdxPropertyList](wdxPropertyList)
 
 ---
-#### writeReport ([filename])
+#### writeReport([filename])
 
 Adds file to output.
 
@@ -54,7 +54,7 @@ Returns:
 * void
 
 ---
-#### outSection ([[wdxSimpleStyle](wdxSimpleStyle)])
+#### outSection([[wdxSimpleStyle](wdxSimpleStyle)])
 
 Creates new section in the current document.
 
@@ -65,7 +65,7 @@ Returns:
 * [wdxWordSection](wdxWordSection)
 
 ---
-#### outLine ([[wdxSimpleStyle](wdxSimpleStyle)])
+#### outLine([[wdxSimpleStyle](wdxSimpleStyle)])
 
 Creates new paragraph in the current section.
 
@@ -76,7 +76,7 @@ Returns:
 * [wdxWordParagraph](wdxWordParagraph)
 
 ---
-#### outText (text,[[wdxSimpleStyle](wdxSimpleStyle)])
+#### outText(text,[[wdxSimpleStyle](wdxSimpleStyle)])
 
 Creates new run in the current paragraph (outputs text).
 
@@ -88,7 +88,7 @@ Returns:
 * [wdxWordRun](wdxWordRun)
 
 ---
-#### outTable ([wdxSimpleStyle](wdxSimpleStyle))
+#### outTable([wdxSimpleStyle](wdxSimpleStyle))
 
 Creates new table in the current section. This function starts output of the table. outTable() must end with [endTable](#endtable).
 
@@ -99,7 +99,7 @@ Returns:
 * [wdxWordTable](wdxWordTable)
 
 ---
-#### outRow ([wdxSimpleStyle](wdxSimpleStyle))
+#### outRow([wdxSimpleStyle](wdxSimpleStyle))
 
 Creates new row in the current table.
 
@@ -110,7 +110,7 @@ Returns:
 * [wdxWordRow](wdxWordRow)
 
 ---
-#### outCell ([wdxSimpleStyle](wdxSimpleStyle))
+#### outCell([wdxSimpleStyle](wdxSimpleStyle))
 
 Creates new cell in the current row. After adding cell you can create paragraphs (outLine) inside it.
 
@@ -121,7 +121,7 @@ Returns:
 * [wdxWordCell](wdxWordCell)
 
 ---
-#### endTable ()
+#### endTable()
 
 Ends current table.
 
@@ -129,7 +129,7 @@ Returns:
 * void
 
 ---
-#### outHyperlink (text,internalLink,[externalLink,[wdxSimpleStyle](wdxSimpleStyle)])
+#### outHyperlink(text,internalLink,[externalLink,[wdxSimpleStyle](wdxSimpleStyle)])
 
 Creates new hyperlink in the current paragraph. Hyperlink can be *internal* and points to bookmark and it also can be *external* and points to web address.
 
@@ -143,7 +143,7 @@ Returns:
 * [wdxWordHyperlink](wdxWordHyperlink)
 
 ---
-#### addBookmarkStart ([name,hidden])
+#### addBookmarkStart([name,hidden])
 
 Creates new bookmark start in the current section. If it's called inside the paragraph the link will point to place after this paragraph.
 
